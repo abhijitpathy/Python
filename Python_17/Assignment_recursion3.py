@@ -76,8 +76,6 @@ def is_pallindrome(string,i=0):
             return False
         return is_pallindrome(string,i+1)
 print(is_pallindrome("level"))
-
-        
     
 
 

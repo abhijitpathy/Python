@@ -66,19 +66,12 @@ print(binary(13))
 
 # 9
 def is_only_digits(s):
-    s = str(s)
-    if not s: 
-        return False
-    def check_digits(sub):
-        if sub == "":
-            return True
-        if not ('0' <= sub[0] <= '9'):
-            return False
-        return check_digits(sub[1:])
-        
-    return check_digits(s)
+    if len(s) == 1:
+        return '0' <= s[0] <= '9'
+    return ('0' <= s[0] <= '9') and is_only_digits(s[1:])
 
-print(is_only_digits("50291"))  
+print(is_only_digits("50291"))  # True
+
 
 
 # 10
