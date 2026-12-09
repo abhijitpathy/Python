@@ -116,9 +116,12 @@ departments = {
 
 employees = {}
 
-for department, names in departments.items():
-    for name in names:
-        employees.setdefault(name, []).append(department)
+for dept in departments:
+    for employee in departments[dept]:
+        if employee not in employees:
+            employees[employee] = []
+        employees[employee].append(dept)
 
-for name in sorted(employees):
-    print(f"{name}: {', '.join(employees[name])}")
+for employee in sorted(employees):
+    print(employee + ": " + ", ".join(employees[employee]))
+    
