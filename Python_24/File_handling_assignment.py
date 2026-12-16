@@ -107,5 +107,22 @@ with open("marks1.txt", "r") as infile, open("result.txt", "w") as outfile:
 
             outfile.write(f"{name} {result}\n")
 
+# 15
+new_message = "Day 2: Learned file handling"
+
+
+with open("diary.txt", "a"):
+    pass
+
+
+with open("diary.txt", "r") as f:
+    content = f.read()
+
+
+with open("diary.txt", "a") as f:
+    if content and not content.endswith("\n"):
+        f.write("\n")
+    f.write(new_message + "\n")
+
 
 
