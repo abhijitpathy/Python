@@ -130,3 +130,43 @@ with open("./employees.csv","w",encoding="utf-8",newline="")as file2:
           for i in employees:
                writer.writerow([i["id"],i["name"],i["department"]])
 
+# 13 Problem statement: Read product prices from products.json and sales records from sales.csv. Calculate the total quantity sold and total revenue for each product appearing in the sales file. Save the result in sales_report.json, including the overall revenue. All sales contain valid product IDs and positive integer quantities.
+with open("./employee2.csv","r",encoding="utf-8")as file:
+    reader = csv.DictReader(file)
+    summary ={}
+    for i in reader:
+        department = i["department"]
+        salary = int(i["salary"])
+        if department not in summary:
+            summary[department] = {"count":0,"total_salary":0}
+        summary[department]["count"] +=1
+        summary[department]["total_salary"] +=1
+with open("./summary.json","w",encoding="utf-8")as file:
+    json.dump(summary,file,indent=4,ensure_ascii=False)
+
+# 14 Problem statement: Read results.json. Calculate each student's total, average and result. A student passes only if every subject has marks greater than or equal to 40. Write the report to report.csv with averages formatted to two decimal places. Each student has at least one subject.
+with open("./results.json", "r", encoding="utf-8") as file:
+    students = json.load(file)
+
+with open("./report.csv", "w", encoding="utf-8", newline="") as file2:
+    writer = csv.writer(file2)
+    writer.writerow(["name", "total", "average", "result"])
+
+    for student in students:
+        marks_dict = student["marks"]
+        total = 0
+        count = 0
+        result = "Pass"
+
+        for subject in marks_dict:
+            mark = marks_dict[subject]
+            total += mark
+            count += 1
+            if mark < 40:
+                result = "Fail"
+
+        average = total / count
+        writer.writerow([student["name"], total, f"{average:.2f}", result])
+
+# 15 Problem statement: Read product prices from products.json and sales records from sales.csv. Calculate the total quantity sold and total revenue for each product appearing in the sales file. Save the result in sales_report.json, including the overall revenue. All sales contain valid product IDs and positive integer quantities.
+
