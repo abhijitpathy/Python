@@ -1,110 +1,132 @@
 import csv
 import json
-# 1
-# with open("./students.csv","r",encoding="utf-8",newline="")as file:
-#     reader = csv.reader(file)
-#     for i in reader:
-#         print(i)
+#1
+with open("./students.csv","r",encoding="utf-8",newline="")as file:
+    reader = csv.reader(file)
+    for i in reader:
+        print(i)
     
-# # 2
-# with open("./products.csv","w",encoding="utf-8",newline="")as file:
-#     writer = csv.writer(file)
-#     writer.writerows([["name","price"],["Pen", 10], ["Notebook", 50], ["Pencil", 5]])
+# 2
+with open("./products.csv","w",encoding="utf-8",newline="")as file:
+    writer = csv.writer(file)
+    writer.writerows([["name","price"],["Pen", 10], ["Notebook", 50], ["Pencil", 5]])
 
-# # 3
+# 3
 
 
-# with open("./employee.csv", "a", encoding="utf-8", newline="") as file:
-#     writer = csv.writer(file)
-#     writer.writerow([103, "Amit"])
+with open("./employee.csv", "a", encoding="utf-8", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow([103, "Amit"])
 
-# # 4
-# with open("./student.json","r",encoding="utf-8")as file:
-#     output = json.load(file)
-#     print(output["name"])
-#     print(output["age"])
-#     print(output["course"])
+# 4
+with open("./student.json","r",encoding="utf-8")as file:
+    output = json.load(file)
+    print(output["name"])
+    print(output["age"])
+    print(output["course"])
 
-# # 5
-# profile = {"name": "Ravi", "skills": ["Python", "Git"], "active": True}
-# with open("./profile.json","w",encoding="utf-8")as file:
-#     json.dump(profile,file,indent=4,ensure_ascii=False)
+# 5
+profile = {"name": "Ravi", "skills": ["Python", "Git"], "active": True}
+with open("./profile.json","w",encoding="utf-8")as file:
+    json.dump(profile,file,indent=4,ensure_ascii=False)
 
-# # 6 Problem statement: Read the marks from marks.csv and calculate the total and average. Display the average to two decimal places. If there are no student records, print No records found.
-# with open("./marks.csv","r",encoding="utf-8",newline="")as file:
-#     total = 0
-#     count = 0
-#     reader = csv.DictReader(file)
-#     for row in reader:
-#         total+= int(row["marks"])
-#         count+=1
-#     if count == 0:
-#         print("records doest exist")
-#     else:
-#         average = total/count
-#         print(f"average:{average:.2f}")
-#         print("total:",total)
+# 6 Problem statement: Read the marks from marks.csv and calculate the total and average. Display the average to two decimal places. If there are no student records, print No records found.
+with open("./marks.csv","r",encoding="utf-8",newline="")as file:
+    total = 0
+    count = 0
+    reader = csv.DictReader(file)
+    for row in reader:
+        total+= int(row["marks"])
+        count+=1
+    if count == 0:
+        print("records doest exist")
+    else:
+        average = total/count
+        print(f"average:{average:.2f}")
+        print("total:",total)
 
-# # 7 Problem statement: Read students.csv and write students with marks greater than or equal to 40 into passed.csv. Include the header even if nobody passes.
-# with open("./students2.csv",mode="r",encoding="utf-8",newline="")as file1:
-#     reader = csv.reader(file1)
-#     with open("./passsed.csv",mode="w",encoding="utf-8",newline ="")as file2:
-#         writer = csv.writer(file2)
-#         is_header = True
-#         for row in reader:
-#             if is_header:
-#                 writer.writerow(row)
-#                 is_header = False
-#             elif int(row[1]) >= 40:
-#                 writer.writerow(row)
+# 7 Problem statement: Read students.csv and write students with marks greater than or equal to 40 into passed.csv. Include the header even if nobody passes.
+with open("./students2.csv",mode="r",encoding="utf-8",newline="")as file1:
+    reader = csv.reader(file1)
+    with open("./passsed.csv",mode="w",encoding="utf-8",newline ="")as file2:
+        writer = csv.writer(file2)
+        is_header = True
+        for row in reader:
+            if is_header:
+                writer.writerow(row)
+                is_header = False
+            elif int(row[1]) >= 40:
+                writer.writerow(row)
 
-## 8 Problem statement: Accept a product name and search products.csv without considering letter case. Display its price. Print Product not found if no match exists. Product names are unique.
-# find_product = input("enter product name:").strip().lower()
-# found = False
-# with open("./products.csv","r",encoding="utf-8",newline="")as file:
-#     reader = csv.reader(file)
-#     is_header = True
-#     for row in reader:
-#         if is_header:
-#             is_header = False
-#         elif row[0].lower() == find_product:
-#             print(f"{row[0]}:{row[1]}")
-#             found = True
-#             break
-#     if not found :
-#         print("product not found")
+# 8 Problem statement: Accept a product name and search products.csv without considering letter case. Display its price. Print Product not found if no match exists. Product names are unique.
+find_product = input("enter product name:").strip().lower()
+found = False
+with open("./products.csv","r",encoding="utf-8",newline="")as file:
+    reader = csv.reader(file)
+    is_header = True
+    for row in reader:
+        if is_header:
+            is_header = False
+        elif row[0].lower() == find_product:
+            print(f"{row[0]}:{row[1]}")
+            found = True
+            break
+    if not found :
+        print("product not found")
 
-## 9 Problem statement: Read the list of student dictionaries in students.json. Display every student tied for the highest marks, in original order. For an empty list, print No students found.
-# with open("./student2.json","r",encoding="utf-8")as file:
-#     student = json.load(file)
-#     if not student:
-#         print("no student found")
-#     else:
-#         max_marks = 0
-#         for i in student:
-#             if i["marks"] > max_marks:
-#                 max_marks = i["marks"]
-#         for i in student:
-#             if i["marks"] == max_marks:
-#                 print(f"{i["name"]}:{i["marks"]}")
+# 9 Problem statement: Read the list of student dictionaries in students.json. Display every student tied for the highest marks, in original order. For an empty list, print No students found.
+with open("./student2.json","r",encoding="utf-8")as file:
+    student = json.load(file)
+    if not student:
+        print("no student found")
+    else:
+        max_marks = 0
+        for i in student:
+            if i["marks"] > max_marks:
+                max_marks = i["marks"]
+        for i in student:
+            if i["marks"] == max_marks:
+                print(f"{i["name"]}:{i["marks"]}")
 
-# # 10 Problem statement: : Read inventory.json, accept a product ID and new quantity, update the matching product and save the complete list back to the same file. If the ID does not exist, print Product not found and leave the file unchanged. IDs are unique and quantities are non-negative integers.
-# product_id = int(input("enter id of the product:"))
-# new_quantity = int(input("enter the quantity:"))
-# with open("./inventory.json","r",encoding="utf-8")as file:
-#     inventory = json.load(file)
+# 10 Problem statement: : Read inventory.json, accept a product ID and new quantity, update the matching product and save the complete list back to the same file. If the ID does not exist, print Product not found and leave the file unchanged. IDs are unique and quantities are non-negative integers.
+product_id = int(input("enter id of the product:"))
+new_quantity = int(input("enter the quantity:"))
+with open("./inventory.json","r",encoding="utf-8")as file:
+    inventory = json.load(file)
 
-# found = False
-# for i in inventory:
-#     if i["id"] == product_id:
-#         i["quantity"]= new_quantity
-#         found = True
+found = False
+for i in inventory:
+    if i["id"] == product_id:
+        i["quantity"]= new_quantity
+        found = True
 
-# if found:
-#     with open("./inventory.json","w",encoding="utf-8")as file:
-#         json.dump(inventory,file,indent=4,ensure_ascii=False)
-# else:
-#     print("product not found")
+if found:
+    with open("./inventory.json","w",encoding="utf-8")as file:
+        json.dump(inventory,file,indent=4,ensure_ascii=False)
+else:
+    print("product not found")
 
 
 # 11 Problem statement: Convert every record from students.csv into a dictionary and save the list of dictionaries in students.json. Store marks as integers, not strings. A header-only CSV should produce an empty JSON list.
+
+with open("./student3.csv","r",encoding="utf-8",newline="")as file:
+    reader = csv.DictReader(file)
+    students = []
+    for row in reader:
+        students.append({
+            "name":row["name"],
+            "marks":int(row["marks"])
+        })
+with open("./students3.json","w",encoding="utf-8")as file:
+    json.dump(students,file,indent=4,ensure_ascii= False)
+
+# 12 Problem statement: Read employees.json and create employees.csv with the columns id,name,department in that order. Preserve the order of records and include the header even for an empty JSON list.
+
+with open("./employee.json","r",encoding="utf-8")as file:
+    employees = json.load(file)
+with open("./employees.csv","w",encoding="utf-8",newline="")as file2:
+          writer = csv.writer(file2)
+          writer.writerow(["id","name","department"])
+          for i in employees:
+               writer.writerow([i["id"],i["name"],i["department"]])
+
