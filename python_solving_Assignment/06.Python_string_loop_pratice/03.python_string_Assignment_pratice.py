@@ -41,3 +41,29 @@ def palindrome(a):
     return first == first[::-1] and second == second[::-1]
 
 print(palindrome(s))
+
+# 4 Problem Statement: Given a string S, find the length of its longest palindromic substring. A substring is a continuous sequence of characters within a string.
+s = input().strip()
+
+max_len = 0
+
+for i in range(len(s)):
+    for j in range(i + 1, len(s) + 1):
+        word = s[i:j]
+
+       
+        if word == word[::-1]:
+            max_len = max(max_len, len(word))
+
+print(max_len)
+
+# 5 Problem Statement: Given a sentence S, reverse the order of its words without changing the order or case of the characters within each word.
+
+s = input("enter sentance").strip()
+words = s.split()
+reversed_words = []
+
+for i in range(len(words) - 1, -1, -1):
+    reversed_words.append(words[i])
+
+print(" ".join(reversed_words))
