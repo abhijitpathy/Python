@@ -16,34 +16,65 @@ target = input().strip().lower()
 count = text.lower().count(target)
 print(f"Count = {count}")
 
-# 4. Count vowels
+# 4. Count vowels and consonants
 text = input()
-vowels = sum(1 for ch in text.lower() if ch in "aeiou")
-print(f"Vowels = {vowels}")
+vowels = 0
+consonants = 0
 
-# 5. Count consonants
-text = input()
-consonants = sum(1 for ch in text.lower() if ch.isalpha() and ch not in "aeiou")
-print(f"Consonants = {consonants}")
+for ch in text.lower():
+    if ch.isalpha():
+        if ch in "aeiou":
+            vowels += 1
+        else:
+            consonants += 1
+
+print(f"Vowels = {vowels}, Consonants = {consonants}")
+
+
+print(f"Consonants = {count}")
 
 # 6. Check the case of letters
 code = input()
-upper = sum(1 for ch in code if ch.isupper())
-lower = sum(1 for ch in code if ch.islower())
+upper = 0
+lower = 0
+
+for ch in code:
+    if ch.isupper():
+        upper += 1
+    elif ch.islower():
+        lower += 1
+
 print(f"Uppercase = {upper}")
 print(f"Lowercase = {lower}")
 
+
 # 7. Analyse a signboard
 msg = input()
-vowels = sum(1 for ch in msg.lower() if ch in "aeiou")
-consonants = sum(1 for ch in msg.lower() if ch.isalpha() and ch not in "aeiou")
+vowels = 0
+consonants = 0
+
+for ch in msg.lower():
+    if ch.isalpha():
+        if ch in "aeiou":
+            vowels += 1
+        else:
+            consonants += 1
+
 print(f"Vowels = {vowels}")
 print(f"Consonants = {consonants}")
 
+
 # 8. Inspect a username
 username = input()
-upper = sum(1 for ch in username if ch.isupper())
-lower = sum(1 for ch in username if ch.islower())
+upper = 0
+lower = 0
+
+for ch in username:
+    if ch.isupper():
+        upper += 1
+    elif ch.islower():
+        lower += 1
+
 print(f"Uppercase = {upper}")
 print(f"Lowercase = {lower}")
 
