@@ -43,7 +43,7 @@ def palindrome(a):
 print(palindrome(s))
 
 # 4 Problem Statement: Given a string S, find the length of its longest palindromic substring. A substring is a continuous sequence of characters within a string.
-s = input().strip()
+s = input("enter your word :").strip()
 
 max_len = 0
 
