@@ -1,16 +1,16 @@
-# # 1 Problem Statement: Given an integer N, check whether it contains the consecutive digits 420. Print Caught if it does; otherwise, print Escaped
+# 1 Problem Statement: Given an integer N, check whether it contains the consecutive digits 420. Print Caught if it does; otherwise, print Escaped
 
-# n = input("enter your desired integer")
-# target = input("enter the integer you want to fing in your desired integer")
-# found = False
-# for i in range(len(n)):
-#     if n[i:i+len(target)] == target:
-#         found=True
-#         break
-# if found:
-#     print("caught")
-# else:
-#     print("not caught")
+n = input("enter your desired integer")
+target = input("enter the integer you want to fing in your desired integer")
+found = False
+for i in range(len(n)):
+    if n[i:i+len(target)] == target:
+        found=True
+        break
+if found:
+    print("caught")
+else:
+    print("not caught")
 
 
 
@@ -43,12 +43,12 @@ def palindrome(a):
 print(palindrome(s))
 
 # 4 Problem Statement: Given a string S, find the length of its longest palindromic substring. A substring is a continuous sequence of characters within a string.
-s = input("enter your word :").strip()
+s = input("enter your word :").strip().lower()
 
 max_len = 0
 
 for i in range(len(s)):
-    for j in range(i + 1, len(s) + 1):
+    for j in range(i + 1, len(s)+1):
         word = s[i:j]
 
        
@@ -61,9 +61,9 @@ print(max_len)
 
 s = input("enter sentance").strip()
 words = s.split()
-reversed_words = []
+reversed = []
 
 for i in range(len(words) - 1, -1, -1):
-    reversed_words.append(words[i])
+    reversed.append(words[i])
 
-print(" ".join(reversed_words))
+print(" ".join(reversed))
